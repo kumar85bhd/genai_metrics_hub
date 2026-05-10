@@ -1,0 +1,217 @@
+{
+  "implemented": [
+    {
+      "id": "DONE-001",
+      "title": "Plugin-Based App Registry",
+      "description": "Centralized configuration-driven application registration system.",
+      "priority": "high",
+      "category": "Architecture",
+      "status": "implemented"
+    },
+    {
+      "id": "DONE-002",
+      "title": "Centralized Metric Registry",
+      "description": "Global metric definitions maintaining consistency across federated apps.",
+      "priority": "high",
+      "category": "Data Model",
+      "status": "implemented"
+    },
+    {
+      "id": "DONE-003",
+      "title": "Metrics Provider SDK",
+      "description": "Shared TS library for standardized metric endpoints.",
+      "priority": "high",
+      "category": "Developer Experience",
+      "status": "implemented"
+    },
+    {
+      "id": "DONE-004",
+      "title": "Validation Framework",
+      "description": "Schema validation and type checking for metric payloads.",
+      "priority": "medium",
+      "category": "Quality",
+      "status": "implemented"
+    },
+    {
+      "id": "DONE-005",
+      "title": "Trend Analytics",
+      "description": "Time-series visualization and growth calculations.",
+      "priority": "high",
+      "category": "Visualization",
+      "status": "implemented"
+    },
+    {
+      "id": "DONE-006",
+      "title": "Deterministic Demo Mode",
+      "description": "Predictable synthetic data generation for demonstration.",
+      "priority": "medium",
+      "category": "Testing",
+      "status": "implemented"
+    },
+    {
+      "id": "DONE-007",
+      "title": "Dashboard KPI Refinement",
+      "description": "Clean, enterprise-focused top-level metrics display.",
+      "priority": "medium",
+      "category": "Visualization",
+      "status": "implemented"
+    }
+  ],
+  "in_progress": [
+    {
+      "id": "PROG-001",
+      "title": "Roadmap Tracking System",
+      "description": "Centralized tracking of engineering and architecture decisions.",
+      "priority": "high",
+      "category": "Governance",
+      "status": "in_progress"
+    }
+  ],
+  "todo": [
+    {
+      "id": "TODO-001",
+      "title": "SDK Versioning Strategy",
+      "description": "Establish semver policies for the Metrics SDK.",
+      "priority": "high",
+      "category": "Developer Experience",
+      "status": "todo"
+    },
+    {
+      "id": "TODO-002",
+      "title": "Provider Health Monitoring",
+      "description": "Track the uptime and schema compliance of federated provider endpoints.",
+      "priority": "medium",
+      "category": "Reliability",
+      "status": "todo"
+    },
+    {
+      "id": "TODO-003",
+      "title": "API Service Layer Refactor",
+      "description": "Clean up এক্সপ্রেস routing and separate controller logic.",
+      "priority": "medium",
+      "category": "Architecture",
+      "status": "todo"
+    },
+    {
+      "id": "TODO-004",
+      "title": "Aggregated Metrics Storage",
+      "description": "Move beyond daily snapshots to pre-calculated rollups.",
+      "priority": "low",
+      "category": "Backend",
+      "status": "todo"
+    },
+    {
+      "id": "TODO-005",
+      "title": "App Registry Service",
+      "description": "Migrate static config files to a dynamic registry service.",
+      "priority": "high",
+      "category": "Backend",
+      "status": "todo"
+    },
+    {
+      "id": "TODO-006",
+      "title": "Team/Group Analytics Preparation",
+      "description": "Draft data models for slicing metrics by organizational unit.",
+      "priority": "medium",
+      "category": "Data Model",
+      "status": "todo"
+    }
+  ],
+  "future_plan": [
+    {
+      "id": "FUTR-001",
+      "title": "Executive ROI Metrics",
+      "description": "Calculate business value and cost savings from tool adoption.",
+      "priority": "medium",
+      "category": "Product",
+      "status": "future_plan"
+    },
+    {
+      "id": "FUTR-002",
+      "title": "LLM Chatbot Insights",
+      "description": "Deep-dive dashboards for token usage and conversation length.",
+      "priority": "low",
+      "category": "Product",
+      "status": "future_plan"
+    },
+    {
+      "id": "FUTR-003",
+      "title": "Team-Level Adoption Analytics",
+      "description": "Tracking usage per department to guide enablement efforts.",
+      "priority": "medium",
+      "category": "Product",
+      "status": "future_plan"
+    },
+    {
+      "id": "FUTR-004",
+      "title": "Dynamic App Auto-Discovery",
+      "description": "Allow apps to self-register with the platform via REST API.",
+      "priority": "high",
+      "category": "Architecture",
+      "status": "future_plan"
+    },
+    {
+      "id": "FUTR-005",
+      "title": "Metrics Governance Policies",
+      "description": "Automated deprecation tracking for unused metric keys.",
+      "priority": "low",
+      "category": "Governance",
+      "status": "future_plan"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "REJ-001",
+      "title": "Centralized Business Logic Calculation",
+      "description": "Platform pulling raw DB tables to calculate metrics.",
+      "priority": "low",
+      "category": "Architecture",
+      "status": "rejected",
+      "decision_rationale": "Creates tightly-coupled dependencies. Apps must own their data and business logic."
+    },
+    {
+      "id": "REJ-002",
+      "title": "Vanity Metrics",
+      "description": "Displaying total combined interactions across completely different tools (e.g. chats + pdfs).",
+      "priority": "low",
+      "category": "Visualization",
+      "status": "rejected",
+      "decision_rationale": "Obscures true adoption and performance signals."
+    },
+    {
+      "id": "REJ-003",
+      "title": "Dashboard-Owned Metric Semantics",
+      "description": "Dashboard determining the 'meaning' of a metric event.",
+      "priority": "low",
+      "category": "Architecture",
+      "status": "rejected",
+      "decision_rationale": "Leads to schema drift when upstream products evolve."
+    }
+  ],
+  "architecture_decisions": [
+    {
+      "id": "ADR-001",
+      "title": "Federated Metrics Ownership",
+      "decision": "Each application is responsible for its own metric calculations and event interpretation.",
+      "impact": "high"
+    },
+    {
+      "id": "ADR-002",
+      "title": "Plugin-Based Onboarding",
+      "decision": "The dashboard aggregates metrics dynamically by polling known registered endpoints.",
+      "impact": "high"
+    },
+    {
+      "id": "ADR-003",
+      "title": "Platform Owns Aggregation/Visualization",
+      "decision": "The metrics platform only handles standardized data storage, trend processing, and display.",
+      "impact": "high"
+    },
+    {
+      "id": "ADR-004",
+      "title": "Standardized Metrics Contract",
+      "decision": "All external contributors must implement a unified REST response schema to be integrated.",
+      "impact": "critical"
+    }
+  ]
+}

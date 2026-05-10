@@ -1,0 +1,6 @@
+{
+  "name": "GenAI Metrics Hub",
+  "description": "Backend metrics system that collects, stores, and serves usage data for GenAI applications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
