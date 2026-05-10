@@ -10,7 +10,7 @@ export function useMetrics(from: string, to: string, seedCounter?: number) {
     setLoading(true);
     setError(null);
     try {
-      const resp = await fetch(`/api/metrics?from=${from}&to=${to}`);
+      const resp = await fetch(`/api/hub/metrics?from=${from}&to=${to}`);
       if (!resp.ok) {
         throw new Error('Failed to fetch metrics');
       }

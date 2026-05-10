@@ -12,6 +12,25 @@ import { buildWeeklyEmailReport, sendWeeklyReport } from './EmailReporter.js';
 export function initScheduler() {
   console.log('Initializing metrics scheduler (Weekly on Monday 00:00)');
   
+  const isDemoMode = process.env.DEMO_MODE !== 'false' && (process.env.DEMO_MODE === 'true' || (!process.env.DATABASE_URL || process.env.DATABASE_URL.includes('127.0.0.1')));
+  if (isDemoMode) {
+    console.log('Auto-seeding demo data on startup...');
+    (async () => {
+      try {
+        const { subWeeks } = await import('date-fns');
+        for (let i = 8; i >= 0; i--) {
+          const targetDate = subWeeks(new Date(), i);
+          const from = format(startOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd');
+          const to = format(endOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd');
+          await manualFetch(from, to).catch(err => {});
+        }
+        console.log('Auto-seed complete.');
+      } catch (e) {
+        console.error('Failed to auto-seed demo data:', e);
+      }
+    })();
+  }
+  
   // Cron pattern: 0 0 * * 1 (Monday at midnight)
   cron.schedule('0 0 * * 1', async () => {
     console.log('Running scheduled weekly metrics fetch...');

@@ -35,7 +35,7 @@ export function TrendLineChart({ appName, metrics, from, to }: TrendLineChartPro
       try {
         // Fetch each metric trend in parallel
         const responses = await Promise.all(
-          metrics.map(m => fetch(`/api/metrics/trends?from=${from}&to=${to}&app_name=${encodeURIComponent(appName)}&metric_name=${m}`).then(r => r.json()))
+          metrics.map(m => fetch(`/api/hub/metrics/trends?from=${from}&to=${to}&app_name=${encodeURIComponent(appName)}&metric_name=${m}`).then(r => r.json()))
         );
 
         // Pivot data for Recharts: [{ date: '...', metric1: val, metric2: val }]

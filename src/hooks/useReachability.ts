@@ -16,7 +16,7 @@ export function useReachability() {
 
   const checkAvailability = useCallback(async () => {
     try {
-      const res = await axios.get('/api/metrics/reachability');
+      const res = await axios.get('/api/hub/metrics/reachability');
       setAvailability(res.data);
     } catch (e) {
       console.warn('Failed to fetch reachability');

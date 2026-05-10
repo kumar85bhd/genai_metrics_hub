@@ -21,7 +21,7 @@ export function ValidationPage() {
   const fetchResults = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('/api/metrics/validation');
+      const res = await axios.get('/api/hub/metrics/validation');
       setResults(res.data);
     } catch(e) {
       console.error(e);
@@ -33,8 +33,6 @@ export function ValidationPage() {
   const handleDiagnostic = async () => {
     try {
       setIsTesting(true);
-      // Trigger a fresh run
-      await axios.get('/api/metrics/validation/trigger');
       await fetchResults();
     } catch (e) {
       console.error(e);
@@ -55,8 +53,8 @@ export function ValidationPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex justify-between items-end mb-8">
         <div>
-          <h2 className="text-3xl font-bold text-white tracking-tight leading-tight mb-2">Provider Status & Governance</h2>
-          <p className="text-slate-500 font-medium text-sm">Real-time SDK compliance monitoring and diagnostic auditing for integrated LLM providers.</p>
+          <h2 className="text-3xl font-bold text-white tracking-tight leading-tight mb-2">API & Endpoint Validation</h2>
+          <p className="text-slate-500 font-medium text-sm">Real-time health checks and schema validation for registered application metric endpoints.</p>
         </div>
         <button 
           onClick={handleDiagnostic}
@@ -70,9 +68,9 @@ export function ValidationPage() {
 
       <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
         <div className="grid grid-cols-12 bg-slate-950 border-b border-slate-800 px-6 py-4 font-black text-slate-500 uppercase tracking-[0.2em] text-[10px]">
-          <div className="col-span-3">Provider Identity</div>
-          <div className="col-span-2 text-center">Compliance Status</div>
-          <div className="col-span-2 text-center">SDK Score</div>
+          <div className="col-span-3">Application Identity</div>
+          <div className="col-span-2 text-center">Validation Status</div>
+          <div className="col-span-2 text-center">Health Score</div>
           <div className="col-span-5 text-right">Latest Signals</div>
         </div>
 
@@ -99,7 +97,7 @@ export function ValidationPage() {
                 <div className="col-span-2 flex justify-center">
                   {result.status === 'valid' && (
                     <span className="inline-flex items-center px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold uppercase tracking-widest border border-emerald-500/20">
-                      <CheckCircle className="w-3 h-3 mr-1.5" /> Compliant
+                      <CheckCircle className="w-3 h-3 mr-1.5" /> Valid
                     </span>
                   )}
                   {result.status === 'invalid' && (
@@ -147,7 +145,7 @@ export function ValidationPage() {
                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                       <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-2xl">
                         <h4 className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-5 flex items-center italic">
-                           <Activity className="w-3 h-3 mr-2 text-blue-500" /> Audit Identity
+                           <Activity className="w-3 h-3 mr-2 text-blue-500" /> Endpoint Validation
                         </h4>
                         <div className="space-y-4">
                            <div className="flex flex-col">
@@ -155,7 +153,7 @@ export function ValidationPage() {
                               <code className="text-[11px] text-blue-400 font-mono font-bold bg-blue-400/5 px-2 py-1 rounded inline-block w-fit">req-{Math.random().toString(36).substr(2, 9)}</code>
                            </div>
                            <div className="flex flex-col">
-                              <span className="text-[9px] text-slate-500 font-bold uppercase mb-1 tracking-tight">Integrated Provider / Model</span>
+                              <span className="text-[9px] text-slate-500 font-bold uppercase mb-1 tracking-tight">Validated Application</span>
                               <span className="text-xs text-slate-300 font-bold">{result.app}</span>
                            </div>
                            <div className="flex flex-col">
@@ -180,7 +178,7 @@ export function ValidationPage() {
                                  <h4 className="text-[11px] font-black uppercase tracking-widest">Failure Reason & Diagnosis</h4>
                               </div>
                               <p className="text-sm text-rose-200/80 mb-4 font-medium italic leading-relaxed">
-                                 "The provider failed automated schema validation. Critical signals missing from telemetry stream."
+                                 "The application endpoint failed automated schema validation. Critical signals missing from telemetry stream."
                               </p>
                               <ul className="space-y-2">
                                 {result.errors.map((err, i) => (
@@ -197,7 +195,7 @@ export function ValidationPage() {
                            <div className="bg-rose-500/5 border border-rose-500/10 rounded-xl p-5">
                              <div className="flex items-center space-x-2 mb-3 text-rose-400">
                                 <XCircle className="w-4 h-4" />
-                                <h4 className="text-[11px] font-black uppercase tracking-widest">Compliance Violations</h4>
+                                <h4 className="text-[11px] font-black uppercase tracking-widest">Schema Violations</h4>
                              </div>
                              <ul className="space-y-2">
                                {result.errors.map((err, i) => (
@@ -268,14 +266,14 @@ export function ValidationPage() {
 
       <div className="mt-12 bg-blue-600/10 border border-blue-500/20 rounded-2xl p-8 flex items-center justify-between">
          <div className="max-w-2xl">
-            <h3 className="text-lg font-bold text-white mb-2 font-sans tracking-tight">Automated Compliance Enforcement</h3>
+            <h3 className="text-lg font-bold text-white mb-2 font-sans tracking-tight">Automated Validation Enforcement</h3>
             <p className="text-sm text-slate-400 leading-relaxed font-medium">
-              The platform periodically validates all registered providers against internal GenAI governance standards. 
-              Violation of schema integrity may result in temporary exclusion from global aggregation pipelines.
+              The platform periodically validates all registered application endpoints against the required schema constraints. 
+              Endpoints that fail to provide valid responses may negatively impact overall metric aggregations.
             </p>
          </div>
          <button className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-[0.15em] transition-all border border-slate-800 whitespace-nowrap ml-8">
-           Compliance Report PDF
+           View Full Logs
          </button>
       </div>
     </div>

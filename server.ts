@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import metricsRouter from './routes/metrics.js';
 import { initScheduler } from './services/scheduler.js';
+import { litellmRouter } from './routes/litellm.js';
 
 // Load environment variables
 dotenv.config();
@@ -11,13 +12,23 @@ const PORT = 3000;
 
 // Middleware
 app.use(express.json());
+app.use((req, res, next) => {
+  console.log(`[REQ] ${req.method} ${req.url}`);
+  next();
+});
 
 // Routes
-app.use('/api/metrics', metricsRouter);
+app.use('/api/hub/metrics', metricsRouter);
+app.use('/api/litellm', litellmRouter);
 
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// Redirect root to /genai-metric/hub globally
+app.get('/', (req, res) => {
+  res.redirect('/genai-metric/hub');
 });
 
 // Root path info
@@ -30,13 +41,15 @@ if (process.env.NODE_ENV !== 'production') {
       server: { middlewareMode: true },
       appType: 'spa',
     });
+    // Let vite handle the base path defined in vite.config.ts
     app.use(viteServer.middlewares);
   });
 } else {
   import('path').then((path) => {
     const distPath = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (req, res) => {
+    // Map base path for production
+    app.use('/genai-metric', express.static(distPath));
+    app.get(/\/genai-metric\/.*/, (req, res) => {
       res.sendFile(path.resolve(distPath, 'index.html'));
     });
   });

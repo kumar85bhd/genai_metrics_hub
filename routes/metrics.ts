@@ -117,7 +117,7 @@ router.post('/seed', async (req, res) => {
 
   try {
     const results = [];
-    for (let i = 8; i > 0; i--) {
+    for (let i = 8; i >= 0; i--) {
       const targetDate = subWeeks(new Date(), i);
       const from = format(startOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd');
       const to = format(endOfWeek(targetDate, { weekStartsOn: 1 }), 'yyyy-MM-dd');

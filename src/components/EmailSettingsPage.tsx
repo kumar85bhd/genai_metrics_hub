@@ -29,8 +29,8 @@ export function EmailSettingsPage() {
   const fetchData = async () => {
     try {
       const [configRes, historyRes] = await Promise.all([
-        axios.get('/api/metrics/email/config'),
-        axios.get('/api/metrics/email/history')
+        axios.get('/api/hub/metrics/email/config'),
+        axios.get('/api/hub/metrics/email/history')
       ]);
       setConfig(configRes.data);
       setHistory(historyRes.data);
@@ -51,7 +51,7 @@ export function EmailSettingsPage() {
     setSuccess(null);
     setError(null);
     try {
-      await axios.post('/api/metrics/email/config', config);
+      await axios.post('/api/hub/metrics/email/config', config);
       setSuccess('Configuration archived successfully');
       setTimeout(() => setSuccess(null), 3000);
     } catch (e: any) {
@@ -66,7 +66,7 @@ export function EmailSettingsPage() {
     setSuccess(null);
     setError(null);
     try {
-      await axios.post('/api/metrics/email/send-test');
+      await axios.post('/api/hub/metrics/email/send-test');
       setSuccess('Test dispatch successful');
       fetchData(); 
       setTimeout(() => setSuccess(null), 3000);
@@ -212,28 +212,39 @@ export function EmailSettingsPage() {
                     </div>
                  </div>
 
-                 {/* 5. Key Highlights */}
-                 <div>
-                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 leading-none">Key Highlights</h4>
-                    <ul className="space-y-3">
-                       <li className="flex items-start text-xs text-slate-600 leading-normal">
-                          <div className="w-1 h-1 bg-slate-300 rounded-full mt-1.5 mr-3 shrink-0" />
-                          <span>RTL workflows remain the dominant usage driver for the third consecutive week.</span>
-                       </li>
-                       <li className="flex items-start text-xs text-slate-600 leading-normal">
-                          <div className="w-1 h-1 bg-slate-300 rounded-full mt-1.5 mr-3 shrink-0" />
-                          <span>GPT-4.1 token consumption reduced after recent prompt template optimization.</span>
-                       </li>
-                       <li className="flex items-start text-xs text-slate-600 leading-normal">
-                          <div className="w-1 h-1 bg-slate-300 rounded-full mt-1.5 mr-3 shrink-0" />
-                          <span>Verification cycle times decreased by an average of 14% globally.</span>
-                       </li>
-                    </ul>
+                 {/* LiteLLM Weekly Insights */}
+                 <div className="mb-8 pb-8 border-b border-slate-100">
+                    <h4 className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-4 leading-none">LiteLLM Weekly Insights</h4>
+                    <div className="grid grid-cols-3 gap-4">
+                       <div>
+                          <h5 className="text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-2">Top Active Teams</h5>
+                          <ol className="list-decimal list-inside text-xs text-slate-700 font-medium space-y-1">
+                             <li>Team A</li>
+                             <li>Team B</li>
+                             <li>Team C</li>
+                          </ol>
+                       </div>
+                       <div>
+                          <h5 className="text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-2">Top Active Models</h5>
+                          <ol className="list-decimal list-inside text-xs text-slate-700 font-medium space-y-1">
+                             <li>GPT-4.1</li>
+                             <li>Claude Sonnet</li>
+                             <li>Gemini 2.5 Pro</li>
+                          </ol>
+                       </div>
+                       <div>
+                          <h5 className="text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-2">Highest Error Models</h5>
+                          <ol className="list-decimal list-inside text-xs text-rose-600 font-medium space-y-1">
+                             <li>Model X</li>
+                             <li>Model Y</li>
+                             <li>Model Z</li>
+                          </ol>
+                       </div>
+                    </div>
                  </div>
 
                  <div className="mt-12 pt-6 border-t border-slate-50 text-center">
-                    <p className="m-0 text-[10px] text-slate-400 font-medium italic">{footer || "Generated automatically by GenAI Metrics Hub"}</p>
-                    <p className="mt-2 text-[8px] text-slate-300 font-black uppercase tracking-widest leading-none">Confidential Operational Insight • Internal Use Only</p>
+                    <p className="m-0 text-[10px] text-slate-400 font-medium italic">{footer || "Generated automatically by GenAI Platform"}</p>
                  </div>
               </div>
            </div>
@@ -252,48 +263,62 @@ export function EmailSettingsPage() {
   }
 
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Header Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-900">
-        <div>
-          <div className="flex items-center space-x-3 mb-2">
-            <div className="bg-blue-600/10 p-2 rounded-lg">
-              <Mail className="w-5 h-5 text-blue-400" />
+    <div className="flex flex-col h-full w-full">
+      {/* Module Navigation */}
+      <div className="border-b border-slate-800 bg-slate-900/50 w-full shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-12">
+            <div className="flex items-center space-x-6 h-full">
+              <button 
+                onClick={() => setActiveTab('config')}
+                className={`flex items-center space-x-2 h-full border-b-2 transition-colors cursor-pointer ${activeTab === 'config' ? 'border-blue-500 text-white' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
+              >
+                <span className="text-sm font-medium">Configuration</span>
+              </button>
+              <button 
+                onClick={() => setActiveTab('history')}
+                className={`flex items-center space-x-2 h-full border-b-2 transition-colors cursor-pointer ${activeTab === 'history' ? 'border-blue-500 text-white' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
+              >
+                <span className="text-sm font-medium">Delivery History</span>
+              </button>
             </div>
-            <h2 className="text-3xl font-bold text-white tracking-tight">Reporting System</h2>
           </div>
-          <p className="text-slate-500 font-medium text-sm">Design and schedule automated operational summaries for leadership teams.</p>
-        </div>
-        
-        <div className="flex items-center space-x-3">
-          <div className="bg-slate-900 p-1 rounded-lg border border-slate-800 flex mr-2">
-             <button 
-               onClick={() => setActiveTab('config')}
-               className={cn("px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-all", activeTab === 'config' ? "bg-slate-800 text-white shadow-lg" : "text-slate-500 hover:text-slate-300")}
-             >Configuration</button>
-             <button 
-               onClick={() => setActiveTab('history')}
-               className={cn("px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md transition-all", activeTab === 'history' ? "bg-slate-800 text-white shadow-lg" : "text-slate-500 hover:text-slate-300")}
-             >Delivery History</button>
-          </div>
-          <button
-            onClick={handleSendTest}
-            disabled={testing}
-            className="flex items-center space-x-2 px-4 py-2 bg-slate-800 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-700 hover:text-white transition-all disabled:opacity-50 font-bold text-xs uppercase tracking-wider h-[40px]"
-          >
-            {testing ? <div className="animate-spin h-3.5 w-3.5 border-b-2 border-white rounded-full" /> : <Play className="w-3.5 h-3.5" />}
-            <span>{testing ? 'Sending...' : 'Test Send'}</span>
-          </button>
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="flex items-center space-x-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/40 disabled:opacity-50 font-bold text-xs uppercase tracking-wider h-[40px]"
-          >
-            {saving ? <div className="animate-spin h-3.5 w-3.5 border-b-2 border-white rounded-full" /> : <Save className="w-3.5 h-3.5" />}
-            <span>{saving ? 'Persisting...' : 'Save Changes'}</span>
-          </button>
         </div>
       </div>
+
+      <div className="flex-1 overflow-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          {/* Header Bar */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-900">
+            <div>
+              <div className="flex items-center space-x-3 mb-2">
+                <div className="bg-blue-600/10 p-2 rounded-lg">
+                  <Mail className="w-5 h-5 text-blue-400" />
+                </div>
+                <h2 className="text-3xl font-bold text-white tracking-tight">Reporting System</h2>
+              </div>
+              <p className="text-slate-500 font-medium text-sm">Design and schedule automated operational summaries for leadership teams.</p>
+            </div>
+            
+            <div className="flex items-center space-x-3">
+              <button
+                onClick={handleSendTest}
+                disabled={testing}
+                className="flex items-center space-x-2 px-4 py-2 bg-slate-800 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-700 hover:text-white transition-all disabled:opacity-50 font-bold text-xs uppercase tracking-wider h-[40px]"
+              >
+                {testing ? <div className="animate-spin h-3.5 w-3.5 border-b-2 border-white rounded-full" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{testing ? 'Sending...' : 'Test Send'}</span>
+              </button>
+              <button
+                onClick={handleSave}
+                disabled={saving}
+                className="flex items-center space-x-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/40 disabled:opacity-50 font-bold text-xs uppercase tracking-wider h-[40px]"
+              >
+                {saving ? <div className="animate-spin h-3.5 w-3.5 border-b-2 border-white rounded-full" /> : <Save className="w-3.5 h-3.5" />}
+                <span>{saving ? 'Persisting...' : 'Save Changes'}</span>
+              </button>
+            </div>
+          </div>
 
       {(success || error) && (
         <div className={cn(
@@ -367,7 +392,7 @@ export function EmailSettingsPage() {
 
                   {/* Delivery & Recipients */}
                   <div className="pt-6 border-t border-slate-800 space-y-6">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                        <div>
                          <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 pl-1">Frequency</label>
                          <select
@@ -376,10 +401,28 @@ export function EmailSettingsPage() {
                            onChange={(e) => setConfig({...config, frequency: e.target.value as any})}
                          >
                            <option value="daily">Daily Pulse</option>
-                           <option value="weekly">Weekly Rollup (Default)</option>
+                           <option value="weekly">Weekly Rollup</option>
                            <option value="monthly">Monthly Governance</option>
                          </select>
                        </div>
+                       {config.frequency === 'weekly' && (
+                         <div>
+                           <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 pl-1">Day of Week</label>
+                           <select
+                             className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-200 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 font-bold"
+                             value={config.schedule?.day || 'Monday'}
+                             onChange={(e) => setConfig({ ...config, schedule: { ...config.schedule, day: e.target.value } })}
+                           >
+                             <option value="Monday">Monday</option>
+                             <option value="Tuesday">Tuesday</option>
+                             <option value="Wednesday">Wednesday</option>
+                             <option value="Thursday">Thursday</option>
+                             <option value="Friday">Friday</option>
+                             <option value="Saturday">Saturday</option>
+                             <option value="Sunday">Sunday</option>
+                           </select>
+                         </div>
+                       )}
                        <div>
                          <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 pl-1">Sync Time (UTC)</label>
                          <input
@@ -445,14 +488,12 @@ export function EmailSettingsPage() {
                     <th className="px-8 py-4">Delivery Timestamp</th>
                     <th className="px-8 py-4">Status</th>
                     <th className="px-8 py-4 text-right">Recipients</th>
-                    <th className="px-8 py-4 text-right">Latency</th>
-                    <th className="px-8 py-4">Operational Feedback</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800">
                   {history.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-8 py-12 text-center text-slate-600 font-medium italic text-sm">No historical deliveries found in system logging.</td>
+                      <td colSpan={3} className="px-8 py-12 text-center text-slate-600 font-medium italic text-sm">No historical deliveries found in system logging.</td>
                     </tr>
                   ) : (
                     history.map((run, i) => (
@@ -472,12 +513,6 @@ export function EmailSettingsPage() {
                            </div>
                         </td>
                         <td className="px-8 py-5 text-right text-slate-400 font-bold tabular-nums">{run.recipient_count}</td>
-                        <td className="px-8 py-5 text-right text-slate-500 font-bold tabular-nums">{run.duration_ms || '-'} ms</td>
-                        <td className="px-8 py-5">
-                           <span className="text-slate-600 text-xs truncate max-w-xs block">
-                             {run.failure_reason || "Nominal operation. Payload delivered successfully."}
-                           </span>
-                        </td>
                       </tr>
                     ))
                   )}
@@ -486,6 +521,8 @@ export function EmailSettingsPage() {
            </div>
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 }
